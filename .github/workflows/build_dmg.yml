@@ -104,7 +104,9 @@ jobs:
         run: |
           mkdir dmg_temp
           cp -R IntegrityHash.app dmg_temp/
-          hdiutil create -volname "Integrity Hash" -srcfolder dmg_temp -ov -format UDZO IntegrityHash.dmg
+          df -h . "$RUNNER_TEMP"
+          size_kb=$(du -sk dmg_temp | awk '{print $1}')
+          hdiutil create -volname "Integrity Hash" -srcfolder dmg_temp -size "$((size_kb * 2 + 65536))k" -ov -format UDZO IntegrityHash.dmg
 
       - name: Upload DMG
         uses: actions/upload-artifact@v4
