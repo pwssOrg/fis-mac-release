@@ -9,7 +9,7 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@v3
 
       - name: Make start script executable
         run: chmod +x file_integrity_scanner_app/macos/start_integrity_hash
@@ -94,8 +94,6 @@ jobs:
           <string>IntegrityHash</string>
           <key>CFBundleIconFile</key>
           <string>MyIcon</string>
-          <key>CFBundleVersion</key>
-          <string>1.8</string>
           </dict>
           </plist>
           EOF
