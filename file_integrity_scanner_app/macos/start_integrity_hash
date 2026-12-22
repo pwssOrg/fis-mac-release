@@ -63,8 +63,8 @@ start_local_server_in_background() {
     fi
 
     # Check file integrity of the backend JAR file
-    backend_file_path="${integrity_hash_app_folder}/Resources/local_backend/File-Integrity-Scanner-1.9.2.jar"
-    backend_expected_hash="b4ed7392e9c61164c432f262611db260ec24b86ec23eafce67a12a466fe19c37"
+    backend_file_path="${integrity_hash_app_folder}/Resources/local_backend/File-Integrity-Scanner-1.9.4.jar"
+    backend_expected_hash="770c1aca28c57c36260184cc608ed9ead57a9072cef8ea73b72f1dd4fd026a0d"
     check_file_hash "$backend_file_path" "$backend_expected_hash"
 
     # Start the backend Java application
@@ -77,8 +77,8 @@ start_local_server_in_background() {
 # Function to start the frontend app
 start_frontend_app() {
     # Check file integrity of the frontend JAR file
-    frontend_file_path="${integrity_hash_app_folder}/Resources/frontend/integrity_hash-2.0.jar"
-    frontend_expected_hash="c33fbaf4699e9b26b311fdb1b8fe13d2a4fd80c5b61bbf89945944f208502b1e"
+    frontend_file_path="${integrity_hash_app_folder}/Resources/frontend/integrity_hash-2.1.jar"
+    frontend_expected_hash="794ab8a8f0fe382ec5983a90238581469a53daa86296c89032170ce0e82f810f"
     check_file_hash "$frontend_file_path" "$frontend_expected_hash"
 
     # Start the frontend Java app
